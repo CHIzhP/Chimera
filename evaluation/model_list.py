@@ -79,7 +79,7 @@ def get_LVLM_class(args):
             def __init__(self, args):
                 from transformers import AutoProcessor, MllamaForConditionalGeneration
 
-                lvlm_path = "/cluster/work/sachan/yifan/huggingface_models/Llama-3.2-11B-Vision-Instruct"
+                lvlm_path = "<path_to_your_models>/Llama-3.2-11B-Vision-Instruct"
                 self.processor = AutoProcessor.from_pretrained(
                     lvlm_path,
                     trust_remote_code=True,
@@ -217,7 +217,7 @@ def get_LVLM_class(args):
                 from mistral_inference.transformer import Transformer
                 from mistral_common.tokens.tokenizers.mistral import MistralTokenizer
 
-                lvlm_path = "/cluster/scratch/zihchi/Thesis/Models/mistral_models/Pixtral"
+                lvlm_path = "<path_to_your_models>/Pixtral"
                 self.tokenizer = MistralTokenizer.from_file(f"{lvlm_path}/tekken.json")
                 self.model = Transformer.from_folder(lvlm_path, dtype=torch.bfloat16)
 
